@@ -244,7 +244,7 @@ public class KOTL extends JavaPlugin {
 
         UpdateChecker.init(this, 80686).onNewUpdate(_ -> {
             Logger logger = getLogger();
-            logger.log(Level.INFO, "An update for Kig of the Ladder ({0}) is available at:", getDescription().getVersion());
+            logger.log(Level.INFO, "An update for King of the Ladder ({0}) is available at:", getPluginMeta().getVersion());
             logger.log(Level.INFO, "https://www.spigotmc.org/resources/king-of-the-ladder.80686/");
         });
     }

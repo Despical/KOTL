@@ -39,6 +39,8 @@ import org.bukkit.FireworkEffect;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.meta.FireworkMeta;
@@ -100,7 +102,8 @@ public class Game {
         }
 
         // Max health is not always 20 (e.g. a modified max health attribute), and setHealth throws above it.
-        player.setHealth(player.getMaxHealth());
+        AttributeInstance maxHealth = player.getAttribute(Attribute.MAX_HEALTH);
+        player.setHealth(maxHealth != null ? maxHealth.getValue() : 20.0);
 
         if (arena.getOption(ArenaKeys.ARENA_SCOREBOARD_ENABLED)) {
             Schedulers.runInTheNextTick(() -> getScoreboardManager().createScoreboard(player));

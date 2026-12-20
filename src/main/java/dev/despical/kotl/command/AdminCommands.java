@@ -45,7 +45,7 @@ public final class AdminCommands extends CommandCategory {
     )
     public void mainCommand(CommandArguments arguments) {
         if (arguments.isArgumentsEmpty()) {
-            arguments.sendMessage("<#00aaaa>This server is running <#55ffff>King of the Ladder v{0} <#00aaaa>by <#55ffff>Despical<#00aaaa>.", plugin.getDescription().getVersion());
+            arguments.sendMessage("<#00aaaa>This server is running <#55ffff>King of the Ladder v{0} <#00aaaa>by <#55ffff>Despical<#00aaaa>.", plugin.getPluginMeta().getVersion());
 
             if (arguments.hasPermission("kotl.admin.help")) {
                 arguments.sendMessage("<#00aaaa>Commands: <#55ffff>/{0} help", arguments.getLabel());
